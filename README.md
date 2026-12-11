@@ -33,7 +33,7 @@ findmy/
 │
 ├── track_location/           # 🆕 Location tracking API with MongoDB
 │   ├── app.py                # Flask API for tracking + alarm
-│   ├── start.sh              # Quick start script
+│   ├── login.py              # Interactive iCloud sign-in (run in the container)
 │   └── README.md             # API documentation
 │
 ├── .env                      # Environment variables (MongoDB URI)
@@ -76,15 +76,10 @@ You'll see:
 
 Set up continuous location tracking with REST API:
 
-1. Create `.env` file with MongoDB URI:
 ```bash
-MONGODB_URI=your_mongodb_connection_string
-```
-
-2. Run the Flask API server:
-```bash
-cd track_location
-./start.sh
+export MONGODB_URI='your_mongodb_connection_string'
+docker compose up -d --build
+docker compose exec tracker python login.py   # Apple ID, password, 2FA code
 ```
 
 Features:
