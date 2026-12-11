@@ -8,9 +8,10 @@ services:
       TRACKING_INTERVAL: ${TRACKING_INTERVAL:-300}
       TARGET_DEVICE_MODEL: ${TARGET_DEVICE_MODEL:-iPhone 16 Pro}
     ports:
-      # Host loopback only: the API is for the machine it runs on. Publish it
-      # wider on purpose (and set API_KEY) if something else must call it.
-      - "127.0.0.1:${HOST_PORT:-5056}:5000"
+      # Host loopback only by default. Set HOST_BIND to a LAN address when a
+      # monitor on another container or machine must read the health endpoint
+      # (and set API_KEY, which guards everything except that endpoint).
+      - "${HOST_BIND:-127.0.0.1}:${HOST_PORT:-5056}:5000"
     volumes:
       # Holds the iCloud sign-in. Losing it only means running login.py again.
       - findmy-data:/data

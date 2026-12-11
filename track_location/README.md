@@ -47,7 +47,8 @@ curl -s http://127.0.0.1:5056/
 | `API_KEY` | empty | Required by `/location`, `/status`, `/alarm` (header `X-API-Key`); without it they answer 500 |
 | `TRACKING_INTERVAL` | `300` | Seconds between readings |
 | `TARGET_DEVICE_MODEL` | `iPhone 16 Pro` | Find My model name to follow; falls back to the first iPhone on the account |
-| `HOST_PORT` | `5056` | Port on the host's loopback interface |
+| `HOST_BIND` | `127.0.0.1` | Host address the API is published on |
+| `HOST_PORT` | `5056` | Host port |
 
 ## Run it without Docker
 
